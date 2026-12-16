@@ -18,6 +18,11 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/tablas.css">
   <link rel="stylesheet" href="assets/css/formularios.css">
+  <!-- Laboratorio 4 -->
+  <link rel="stylesheet" href="assets/css/lab04.css">
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/catalogo.js" defer></script>
+  <script src="assets/js/prestamos.js" defer></script>
 </head>
 
 <body id="top">
@@ -121,9 +126,12 @@
     <section id="mis-prestamos" aria-labelledby="tit-prestamos">
       <h2 id="tit-prestamos">Mis préstamos</h2>
 
+      <p id="estado-prestamos" class="estado" role="status"></p>
+
       <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
         <table aria-describedby="nota-renovaciones">
           <caption id="cap-prestamos">Préstamos activos de la cuenta</caption>
+
           <thead>
             <tr>
               <th scope="col">Título</th>
@@ -131,35 +139,27 @@
               <th scope="col">Prestado el</th>
               <th scope="col">Devolver el</th>
               <th scope="col">Renovaciones</th>
+              <th scope="col">Renovar</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><cite>Clean Code</cite></th>
-              <td>e.2</td>
-              <td><time datetime="2026-11-03">3 nov. 2026</time></td>
-              <td><time datetime="2026-11-24">24 nov. 2026</time></td>
-              <td>1 de 3</td>
-            </tr>
-            <tr>
-              <th scope="row"><cite>Fundamentos de bases de datos</cite></th>
-              <td>e.3</td>
-              <td><time datetime="2026-10-20">20 oct. 2026</time></td>
-              <td><time datetime="2026-11-27">27 nov. 2026</time></td>
-              <td class="limite">3 de 3</td>
-            </tr>
-          </tbody>
+
+          <tbody id="cuerpo-prestamos"></tbody>
+
           <tfoot>
             <tr>
-              <th scope="row" colspan="4">Préstamos activos</th>
-              <td>2</td>
+              <th scope="row" colspan="5">Préstamos activos</th>
+              <td id="total-prestamos">0</td>
             </tr>
           </tfoot>
         </table>
       </div>
 
-      <p id="nota-renovaciones">Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni
-        multas. El segundo préstamo ya no admite más renovaciones.</p>
+      <p id="nota-renovaciones">
+        Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas.
+        El segundo préstamo ya no admite más renovaciones.
+      </p>
+
+      <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
     </section>
   </main>
 
@@ -169,11 +169,10 @@
       Centro Regional de Veraguas, Santiago, Panamá<br>
       <a href="mailto:prestamos@biblioteca.example">prestamos@biblioteca.example</a>
     </address>
-    <p>Última actualización: <time datetime="2026-11-23">23 de noviembre de 2026</time>.</p>
+    <p>Última actualización: <time datetime="2026-12-16">16 de diciembre de 2026</time>.</p>
     <p><a href="#top">Volver arriba</a></p>
     <p>Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de
       Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.</p>
   </footer>
 </body>
-
 </html>

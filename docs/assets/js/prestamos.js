@@ -169,4 +169,4 @@ async function cargarPrestamos() {
 }
 
 // TODO C6 Quita las barras de la línea siguiente cuando cargarPrestamos esté escrita.
-// cargarPrestamos();
+cargarPrestamos();
