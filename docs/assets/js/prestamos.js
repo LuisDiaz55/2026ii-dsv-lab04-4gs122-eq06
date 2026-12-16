@@ -100,7 +100,11 @@ function crearFilaPrestamo(prestamo, indice) {
 
 // TODO C3 pintarPrestamos(): coloca las filas y actualiza el total.
 function pintarPrestamos() {
+  cuerpoPrestamos.replaceChildren(
+    ...cuenta.prestamos.map(crearFilaPrestamo)
+  );
 
+  totalPrestamos.textContent = cuenta.prestamos.length;
 }
 
 // TODO C4 UN solo manejador "click" en cuerpoPrestamos para todos los «Renovar».
