@@ -13,6 +13,9 @@ async function cargarMenu() {
       }
 
       // Aquí van A2, A3 y A4 (todavía no)
+      const texto = await respuesta.text();
+      const documento = new DOMParser().parseFromString(texto, "text/html");
+      const lista = documento.querySelector("ul");
    } catch (error) {
       // Sin mensaje en la página: queda el menú de respaldo
       console.warn("Se usa el menú de respaldo:", error.message);
