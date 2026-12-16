@@ -2,24 +2,24 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self';
-        img-src 'self';
-        style-src 'self';
-        base-uri 'self';
-        form-action 'self'">
-    <meta name="description" content="Solicita el préstamo a domicilio de libros de la 
-          biblioteca universitaria de manera sencilla y accesible.">
+                 img-src 'self';
+                 style-src 'self';
+                 base-uri 'self';
+                 form-action 'self'">
+    <meta name="description"
+        content="Cómo funciona el préstamo a domicilio de la Biblioteca Universitaria: qué ejemplares se prestan, cómo se renuevan y qué dice el reglamento.">
     <meta name="author" content="Equipo 06, Grupo 4GS122">
-
-    <title>Préstamo | Biblioteca Universitaria</title>
-
-    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
-    <!-- Hojas del Laboratorio 3: una por integrante, en este orden -->
+    <title>Préstamo a domicilio | Biblioteca Universitaria</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo-biblioteca.svg">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/tablas.css">
     <link rel="stylesheet" href="assets/css/formularios.css">
+    <!-- Laboratorio 4 -->
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
 </head>
 
 <body>
@@ -41,13 +41,10 @@
         </p>
     </header>
 
-    <nav aria-label="Navegación del sitio">
+    <nav id="menu" aria-label="Navegación del sitio">
         <h2>La biblioteca</h2>
-
         <ul>
             <li><a href="index.html">Préstamo a domicilio</a></li>
-            <li><a href="catalogo.html">Catálogo y préstamos</a></li>
-            <li><a href="prestamo.html" aria-current="page">Solicitar un préstamo</a></li>
         </ul>
     </nav>
 

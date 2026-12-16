@@ -42,12 +42,10 @@
     </p>
   </header>
 
-  <nav aria-label="Principal">
+  <nav id="menu" aria-label="Navegación del sitio">
     <h2>La biblioteca</h2>
     <ul>
       <li><a href="index.html">Préstamo a domicilio</a></li>
-      <li><a href="catalogo.html" aria-current="page">Catálogo y préstamos</a></li>
-      <li><a href="prestamo.html">Solicitar un préstamo</a></li>
     </ul>
   </nav>
 
@@ -57,6 +55,7 @@
 
     <section id="catalogo" aria-labelledby="tit-catalogo">
       <h2 id="tit-catalogo">Colección General</h2>
+      <p id="estado-catalogo" class="estado" role="status"></p>
 
       <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
         <table>
@@ -77,59 +76,19 @@
               <th scope="col" id="ej-dom-disp">Disponibles</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row" id="lib-1"><cite>Clean Code</cite></th>
-              <td headers="lib-1 col-autor">Robert C. Martin</td>
-              <td headers="lib-1 col-anio">2008</td>
-              <td headers="lib-1 ej-sala">1</td>
-              <td headers="lib-1 ej-dom ej-dom-total">3</td>
-              <td headers="lib-1 ej-dom ej-dom-disp">2</td>
-            </tr>
-            <tr>
-              <th scope="row" id="lib-2"><cite>Eloquent JavaScript</cite></th>
-              <td headers="lib-2 col-autor">Marijn Haverbeke</td>
-              <td headers="lib-2 col-anio">2024</td>
-              <td headers="lib-2 ej-sala">1</td>
-              <td headers="lib-2 ej-dom ej-dom-total">2</td>
-              <td headers="lib-2 ej-dom ej-dom-disp" class="agotado">0</td>
-            </tr>
-            <tr>
-              <th scope="row" id="lib-3"><cite>HTML and CSS: Design and Build Websites</cite></th>
-              <td headers="lib-3 col-autor">Jon Duckett</td>
-              <td headers="lib-3 col-anio">2011</td>
-              <td headers="lib-3 ej-sala">1</td>
-              <td headers="lib-3 ej-dom ej-dom-total">4</td>
-              <td headers="lib-3 ej-dom ej-dom-disp">3</td>
-            </tr>
-            <tr>
-              <th scope="row" id="lib-4"><cite>Fundamentos de bases de datos</cite></th>
-              <td headers="lib-4 col-autor">Abraham Silberschatz</td>
-              <td headers="lib-4 col-anio">2014</td>
-              <td headers="lib-4 ej-sala">1</td>
-              <td headers="lib-4 ej-dom ej-dom-total">2</td>
-              <td headers="lib-4 ej-dom ej-dom-disp">1</td>
-            </tr>
-            <tr>
-              <th scope="row" id="lib-5"><cite>Ingeniería del software</cite></th>
-              <td headers="lib-5 col-autor">Ian Sommerville</td>
-              <td headers="lib-5 col-anio">2011</td>
-              <td headers="lib-5 ej-sala">1</td>
-              <td headers="lib-5 ej-dom ej-dom-total">3</td>
-              <td headers="lib-5 ej-dom ej-dom-disp">1</td>
-            </tr>
-          </tbody>
+          <tbody id="cuerpo-catalogo"></tbody>
         </table>
       </div>
     </section>
 
     <section id="mis-prestamos" aria-labelledby="tit-prestamos">
       <h2 id="tit-prestamos">Mis préstamos</h2>
+      <p id="estado-prestamos" class="estado" role="status"></p>
 
       <p id="estado-prestamos" class="estado" role="status"></p>
 
       <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
-        <table aria-describedby="nota-renovaciones">
+        <table aria-describedby="nota-prestamos">
           <caption id="cap-prestamos">Préstamos activos de la cuenta</caption>
 
           <thead>
@@ -142,9 +101,7 @@
               <th scope="col">Renovar</th>
             </tr>
           </thead>
-
           <tbody id="cuerpo-prestamos"></tbody>
-
           <tfoot>
             <tr>
               <th scope="row" colspan="5">Préstamos activos</th>
@@ -154,11 +111,8 @@
         </table>
       </div>
 
-      <p id="nota-renovaciones">
-        Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas.
-        El segundo préstamo ya no admite más renovaciones.
-      </p>
-
+      <p id="nota-prestamos">Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni
+        multas. El segundo préstamo ya no admite más renovaciones.</p>
       <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
     </section>
   </main>
