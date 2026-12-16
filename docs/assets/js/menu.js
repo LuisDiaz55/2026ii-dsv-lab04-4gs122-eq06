@@ -16,6 +16,13 @@ async function cargarMenu() {
       const texto = await respuesta.text();
       const documento = new DOMParser().parseFromString(texto, "text/html");
       const lista = documento.querySelector("ul");
+      // A3 · Marcar la página actual
+      const actual = location.pathname.split("/").pop() || "index.html";
+      for (const enlace of lista.querySelectorAll("a")) {
+         if (enlace.getAttribute("href") === actual) {
+            enlace.setAttribute("aria-current", "page");
+         }
+      }
    } catch (error) {
       // Sin mensaje en la página: queda el menú de respaldo
       console.warn("Se usa el menú de respaldo:", error.message);
