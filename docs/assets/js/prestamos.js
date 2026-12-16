@@ -33,7 +33,12 @@ function sumarDias(iso, dias) {
 
 // TODO C1 motivoParaNoRenovar(prestamo): "" si se puede renovar, o el motivo si no.
 function motivoParaNoRenovar(prestamo) {
-
+  if (cuenta.adeudos) return "Tienes adeudos pendientes.";
+  if (cuenta.multas > 0) return "Tienes multas sin pagar.";
+  if (prestamo.renovaciones >= MAX_RENOVACIONES) {
+    return "Ya usaste las tres renovaciones.";
+  }
+  return "";
 }
 
 // TODO C2 crearFilaPrestamo(prestamo, indice): un <tr> con seis celdas y el botón «Renovar».
