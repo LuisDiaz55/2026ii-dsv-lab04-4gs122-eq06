@@ -43,7 +43,59 @@ function motivoParaNoRenovar(prestamo) {
 
 // TODO C2 crearFilaPrestamo(prestamo, indice): un <tr> con seis celdas y el botón «Renovar».
 function crearFilaPrestamo(prestamo, indice) {
+  const fila = document.createElement("tr");
 
+  // 1. Título
+  const th = document.createElement("th");
+  th.scope = "row";
+  const cite = document.createElement("cite");
+  cite.textContent = prestamo.titulo;
+  th.append(cite);
+
+  // 2 a 4. Ejemplar y fechas
+  const ejemplar = document.createElement("td");
+  ejemplar.textContent = `e.${prestamo.ejemplar}`;
+
+  const prestado = document.createElement("td");
+  prestado.append(crearFecha(prestamo.prestado));
+
+  const devolver = document.createElement("td");
+  devolver.append(crearFecha(prestamo.devolver));
+
+  // 5. Renovaciones
+  const renovaciones = document.createElement("td");
+  renovaciones.textContent = `${prestamo.renovaciones} de ${MAX_RENOVACIONES}`;
+
+  if (prestamo.renovaciones >= MAX_RENOVACIONES) {
+    renovaciones.classList.add("limite");
+  }
+
+  // 6. Botón Renovar
+  const accion = document.createElement("td");
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "renovar";
+  boton.textContent = "Renovar";
+  boton.dataset.indice = indice;
+  accion.append(boton);
+
+  const motivo = motivoParaNoRenovar(prestamo);
+
+  if (motivo) {
+    boton.disabled = true;
+
+    const nota = document.createElement("span");
+    nota.className = "motivo";
+    nota.id = `motivo-${indice}`;
+    nota.textContent = motivo;
+
+    boton.setAttribute("aria-describedby", nota.id);
+    accion.append(nota);
+  }
+
+  fila.append(th, ejemplar, prestado, devolver, renovaciones, accion);
+
+  return fila;
 }
 
 // TODO C3 pintarPrestamos(): coloca las filas y actualiza el total.
