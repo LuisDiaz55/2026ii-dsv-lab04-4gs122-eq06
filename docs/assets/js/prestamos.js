@@ -108,7 +108,31 @@ function pintarPrestamos() {
 }
 
 // TODO C4 UN solo manejador "click" en cuerpoPrestamos para todos los «Renovar».
+cuerpoPrestamos.addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button.renovar");
 
+  if (!boton) return;
+
+  const prestamo = cuenta.prestamos[boton.dataset.indice];
+
+  const motivo = motivoParaNoRenovar(prestamo);
+
+  if (motivo) {
+    avisoRenovacion.textContent = motivo;
+    return;
+  }
+
+  prestamo.renovaciones += 1;
+  prestamo.devolver = sumarDias(
+    prestamo.devolver,
+    DIAS_POR_RENOVACION
+  );
+
+  pintarPrestamos();
+
+  avisoRenovacion.textContent =
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+});
 
 // TODO C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
 async function cargarPrestamos() {
