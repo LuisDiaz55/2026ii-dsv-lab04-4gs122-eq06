@@ -16,9 +16,34 @@ function crearCeldaLibro(texto, headers) {
   return td;
 }
 
-// TODO B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
+// B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
 function crearFilaLibro(libro, numero) {
+  const id = `lib-${numero}`;
+  const fila = document.createElement("tr");
 
+  // Encabezado de fila: <th scope="row" id="lib-N"><cite>título</cite></th>
+  const th = document.createElement("th");
+  th.scope = "row";
+  th.id = id;
+  const cite = document.createElement("cite");
+  cite.textContent = libro.titulo;
+  th.append(cite);
+
+  // La celda de disponibles se crea aparte porque puede llevar la clase agotado
+  const disponibles = crearCeldaLibro(libro.disponibles, `${id} ej-dom ej-dom-disp`);
+  if (libro.disponibles === 0) {
+    disponibles.classList.add("agotado");
+  }
+
+  fila.append(
+    th,
+    crearCeldaLibro(libro.autor),
+    crearCeldaLibro(libro.anio),
+    crearCeldaLibro(libro.enSala, `${id} ej-sala`),
+    crearCeldaLibro(libro.ejemplares, `${id} ej-dom ej-dom-total`),
+    disponibles,
+  );
+  return fila;
 }
 
 // TODO B4 cargarCatalogo(): fetch, estados de carga y error, y las filas en la tabla.
